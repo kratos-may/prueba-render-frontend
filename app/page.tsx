@@ -21,7 +21,8 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:3001/users', formData);
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+      await axios.post(`${apiUrl}/users`, formData);
       setMessage('User registered successfully in ' + formData.installation);
     } catch (error) {
       console.error(error);
